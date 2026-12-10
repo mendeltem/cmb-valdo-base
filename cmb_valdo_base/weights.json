@@ -1,0 +1,24 @@
+{
+ "release_url": "https://github.com/mendeltem/cmb-valdo-base/releases/download/v1.0.0",
+ "licence": "CC BY-NC-SA 4.0 (derived from the VALDO 2021 data)",
+ "unet": {
+  "trained_on": "VALDO 2021 Task 2, all 72 T2*-GRE scans (236 microbleeds), 60 epochs",
+  "members": [
+   {
+    "seed": 42,
+    "file": "unet_seed42.pt",
+    "sha256": "257ea958f63253b61eb693297a19d6d29f3b0d6bf33d349b3a991b2112982401"
+   },
+   {
+    "seed": 1,
+    "file": "unet_seed1.pt",
+    "sha256": "03e88f4a184505d7d969589be2c056f56962aec3538d775577560699b2e7a892"
+   }
+  ]
+ },
+ "classifier": {
+  "trained_on": "278 candidates of 57 VALDO 2021 Task 2 scans (106 on a microbleed); 3 members, 40 epochs; threshold 0.45 from 5-fold out-of-fold F1",
+  "file": "classifier.pt",
+  "sha256": "891a7e1894b36d1c1b09f0b78349918c791c5ce946addb9095573435879a1a0b"
+ }
+}

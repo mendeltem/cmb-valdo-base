@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmb-valdo-base"
+version = "1.0.0"
+description = "Cerebral microbleed detection on T2*-GRE MRI, trained on public VALDO 2021 data only; predict, fine-tune, train"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Uchralt Temuulen"}]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "nibabel>=5.0", "torch>=2.1"]
+
+[project.optional-dependencies]
+n4 = ["SimpleITK>=2.3"]
+test = ["pytest>=7"]
+
+[project.scripts]
+cmb-valdo-base = "cmb_valdo_base.cli:main"
+
+[tool.setuptools]
+packages = ["cmb_valdo_base"]
+
+[tool.setuptools.package-data]
+cmb_valdo_base = ["weights.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
