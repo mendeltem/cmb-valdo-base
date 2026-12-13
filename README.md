@@ -59,6 +59,9 @@ cmb-valdo-base finetune --list train.csv -o my_model/ --device cuda      # 30 ep
 cmb-valdo-base predict  -i new_scan.nii.gz -o out/ --model-dir my_model/
 ```
 
+Data in BIDS, several raters, or the cross-validation of our study (fine-tune per fold, predict the held-out scans, count found,
+missed and false microbleeds): see [`finetune_bids/`](finetune_bids/README.md).
+
 `train` instead of `finetune` starts from random weights (60 epochs, learning rate 3e-4; needs many more scans).
 On an A100 GPU one epoch takes about half a minute (30 epochs: about 15-20 minutes per network); on a CPU training is too slow to be practical. `--seeds 42` trains one network
 instead of two (half the time). Evaluate a fine-tuned model only on scans it was not trained on.

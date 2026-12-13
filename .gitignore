@@ -8,3 +8,4 @@ dist/
 *.pt
 weights/
 runs/
+.env
